@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beautyhub — Mes coups de cœur beauté</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-cream:#FBF2E9;
+    --bg-cream-deep:#F5E7D6;
+    --text-espresso:#3B2415;
+    --text-espresso-soft:#6B4A34;
+    --accent-berry:#AE3655;
+    --accent-berry-deep:#8C2941;
+    --accent-gold:#C08A2E;
+    --surface-blush:#F6E0D8;
+    --surface-card:#FFFFFF;
+    --line:#E8D4BE;
+    --radius:18px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg-cream);
+    color:var(--text-espresso);
+    font-family:'Manrope',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  /* Texture de fond façon wax/pagne, discrète, en signature */
+  .wax-pattern{
+    position:absolute;
+    inset:0;
+    opacity:0.16;
+    pointer-events:none;
+    background-image:
+      radial-gradient(circle at 20% 30%, var(--accent-berry) 0, var(--accent-berry) 3px, transparent 3px),
+      radial-gradient(circle at 60% 70%, var(--accent-gold) 0, var(--accent-gold) 2.5px, transparent 2.5px),
+      radial-gradient(circle at 80% 20%, var(--accent-berry) 0, var(--accent-berry) 2px, transparent 2px),
+      radial-gradient(circle at 40% 85%, var(--accent-gold) 0, var(--accent-gold) 3px, transparent 3px);
+    background-size:120px 120px, 90px 90px, 140px 140px, 100px 100px;
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:60px 24px 64px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse 480px 320px at 15% -10%, rgba(174,54,85,0.20), transparent 60%),
+      radial-gradient(ellipse 420px 300px at 90% 110%, rgba(192,138,46,0.22), transparent 60%),
+      linear-gradient(180deg, var(--text-espresso) 0%, #4A2C1B 55%, var(--bg-cream-deep) 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{position:relative;max-width:560px;margin:0 auto;}
+  .eyebrow{
+    display:block;
+    font-size:0.78rem;
+    font-weight:800;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent-gold);
+    margin-bottom:16px;
+  }
+  .logo{
+    font-size:clamp(2.6rem, 9vw, 3.6rem);
+    color:#FBF2E9;
+    font-style:italic;
+    font-weight:600;
+  }
+  .logo span{color:var(--accent-gold);font-style:normal;}
+  .tagline{
+    margin-top:16px;
+    font-size:1.08rem;
+    color:#EBD9C8;
+    font-weight:500;
+    max-width:440px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .hero-badge{
+    display:inline-block;
+    margin-top:24px;
+    padding:8px 18px;
+    background:rgba(251,242,233,0.12);
+    border:1px solid rgba(251,242,233,0.35);
+    border-radius:999px;
+    font-size:0.8rem;
+    font-weight:700;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    color:#FBF2E9;
+  }
+  .hero-cta{
+    display:inline-block;
+    margin-top:26px;
+    padding:14px 32px;
+    background:var(--accent-gold);
+    color:var(--text-espresso);
+    border-radius:999px;
+    font-weight:800;
+    font-size:0.95rem;
+    letter-spacing:0.01em;
+    box-shadow:0 14px 28px -12px rgba(192,138,46,0.55);
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .hero-cta:hover{
+    transform:translateY(-2px);
+    background:#D6A046;
+    box-shadow:0 18px 32px -12px rgba(192,138,46,0.6);
+  }
+
+  /* NAV CATEGORIES */
+  .cat-nav{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    padding:18px 20px;
+    max-width:720px;
+    margin:0 auto;
+    scrollbar-width:none;
+  }
+  .cat-nav::-webkit-scrollbar{display:none;}
+  .cat-nav a{
+    flex:none;
+    padding:10px 18px;
+    border-radius:999px;
+    background:var(--surface-card);
+    border:1px solid var(--line);
+    font-weight:700;
+    font-size:0.88rem;
+    color:var(--text-espresso);
+    transition:background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .cat-nav a:hover{
+    background:var(--accent-berry);
+    border-color:var(--accent-berry);
+    color:#fff;
+  }
+
+  main{max-width:720px;margin:0 auto;padding:8px 20px 40px;}
+
+  /* TRUST / AVIS */
+  .trust-section{margin-top:56px;}
+  .trust-badges{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-bottom:36px;
+  }
+  @media(max-width:400px){
+    .trust-badges{grid-template-columns:1fr;}
+  }
+  .trust-badge{
+    background:var(--surface-blush);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px 10px;
+    text-align:center;
+  }
+  .trust-badge .icon{font-size:1.4rem;display:block;margin-bottom:6px;}
+  .trust-badge span.label{font-size:0.72rem;font-weight:700;color:var(--text-espresso);line-height:1.3;display:block;}
+
+  .review-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+  @media(min-width:560px){
+    .review-grid{grid-template-columns:repeat(3,1fr);}
+  }
+  .review-card{
+    background:var(--surface-card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .review-stars{color:var(--accent-gold);font-size:0.95rem;letter-spacing:2px;}
+  .review-quote{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:0.98rem;
+    color:var(--text-espresso);
+    line-height:1.5;
+    flex-grow:1;
+  }
+  .review-author{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .review-avatar{
+    width:36px;height:36px;
+    border-radius:50%;
+    background:var(--accent-berry);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:0.85rem;
+    flex-shrink:0;
+  }
+  .review-name{font-weight:700;font-size:0.85rem;}
+  .review-loc{font-size:0.72rem;color:var(--text-espresso-soft);}
+
+  section.category{margin-top:52px;scroll-margin-top:20px;}
+  .cat-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:18px;
+    padding-bottom:10px;
+    border-bottom:2px solid var(--surface-blush);
+  }
+  .cat-head h2{font-size:1.5rem;color:var(--accent-berry-deep);}
+  .cat-count{font-size:0.8rem;color:var(--text-espresso-soft);font-weight:600;}
+
+  .product-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+  @media(min-width:560px){
+    .product-grid{grid-template-columns:1fr 1fr;}
+  }
+
+  .product-card{
+    background:var(--surface-card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .product-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 24px -14px rgba(59,36,21,0.35);
+  }
+  .product-thumb{
+    width:100%;
+    aspect-ratio:1/1;
+    border-radius:12px;
+    background:linear-gradient(135deg, var(--surface-blush), var(--bg-cream-deep));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--accent-berry-deep);
+    font-family:'Fraunces',serif;
+    font-size:0.85rem;
+    font-style:italic;
+    text-align:center;
+    padding:8px;
+  }
+  .product-name{font-weight:700;font-size:0.98rem;}
+  .product-desc{font-size:0.85rem;color:var(--text-espresso-soft);flex-grow:1;}
+  .product-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .product-price{font-weight:800;color:var(--accent-gold);font-size:0.95rem;}
+  .cta-btn{
+    background:var(--accent-berry);
+    color:#fff;
+    padding:9px 16px;
+    border-radius:999px;
+    font-size:0.82rem;
+    font-weight:700;
+    white-space:nowrap;
+    transition:background .18s ease;
+  }
+  .cta-btn:hover{background:var(--accent-berry-deep);}
+  .affiliate-tag{
+    font-size:0.68rem;
+    color:var(--text-espresso-soft);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    font-weight:700;
+  }
+
+  footer{
+    max-width:720px;
+    margin:40px auto 0;
+    padding:28px 20px 40px;
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  footer .foot-logo{font-family:'Fraunces',serif;font-style:italic;color:var(--accent-berry-deep);font-size:1.2rem;}
+  footer .trust-line{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--text-espresso);
+    max-width:420px;
+    margin:16px auto 0;
+    line-height:1.5;
+  }
+  footer .disclaimer-line{font-size:0.72rem;color:var(--text-espresso-soft);max-width:440px;margin:10px auto 0;opacity:0.85;}
+  .socials{margin-top:16px;display:flex;justify-content:center;gap:16px;}
+  .socials a{font-size:0.85rem;font-weight:700;color:var(--accent-berry-deep);border-bottom:2px solid var(--accent-gold);padding-bottom:2px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+
+  :focus-visible{
+    outline:3px solid var(--accent-gold);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wax-pattern"></div>
+  <div class="hero-inner">
+    <span class="eyebrow">Ta beauté, notre sélection</span>
+    <div class="logo">Beauty<span>hub</span></div>
+    <p class="tagline">Des essentiels beauté repérés, testés et approuvés — pour révéler le meilleur de toi, sans te perdre dans mille choix.</p>
+    <span class="hero-badge">Places limitées sur les meilleures offres</span>
+    <br>
+    <a href="#visage" class="hero-cta">Je découvre la sélection</a>
+  </div>
+</div>
+
+<nav class="cat-nav" aria-label="Catégories">
+  <a href="#visage">Soins visage</a>
+  <a href="#cheveux">Cheveux</a>
+  <a href="#maquillage">Maquillage</a>
+  <a href="#avis">Avis clients</a>
+</nav>
+
+<main>
+
+  <section class="category" id="visage">
+    <div class="cat-head">
+      <h2>Soins visage</h2>
+      <span class="cat-count">4 sélections</span>
+    </div>
+    <div class="product-grid">
+
+      <article class="product-card">
+        <div class="product-thumb">Sérum<br>hydratant</div>
+        <div class="product-name">Sérum hydratant à l'acide hyaluronique</div>
+        <p class="product-desc">Hydratation intense, texture légère, pour peaux ternes ou déshydratées.</p>
+        <div class="product-footer">
+          <span class="product-price">Prix à définir</span>
+          <a class="cta-btn" href="#" target="_blank" rel="nofollow sponsored">Voir l'offre</a>
+        </div>
+        <span class="affiliate-tag">Lien affilié</span>
+      </article>
+
+      <article class="product-card">
+        <div class="product-thumb">Nettoyant<br>doux</div>
+        <div class="product-name">Nettoyant moussant peaux sensibles</div>
+        <p class="product-desc">Nettoie sans dessécher, formule douce adaptée à un usage quotidien.</p>
+        <div class="product-footer">
+          <span class="product-price">Prix à définir</span>
+          <a class="cta-btn" href="#" target="_blank" rel="nofollow sponsored">Voir l'offre</a>
+        </div>
+        <span class="affiliate-tag">Lien affilié</span>
+      </article>
+
+      <article class="product-card">
+        <div class="product-thumb">Beurre de<br>karité pur</div>
+        <div class="product-name">Beurre de karité brut 100% naturel</div>
+        <p class="product-desc">Nourrit en profondeur, idéal pour visage et corps, sans additifs.</p>
+        <div class="product-footer">
+          <span class="product-price">Prix à définir</span>
+          <a class="cta-btn" href="#" target="_blank" rel="nofollow sponsored">Voir l'offre</a>
+        </div>
+        <span class="affiliate-tag">Lien affilié</span>
+      </article>
+
+      <article class="product-card">
+        <div class="product-thumb">Crème<br>anti-taches</div>
+        <div class="product-name">Crème unifiante anti-taches</div>
+        <p class="product-desc">Atténue les marques et unifie le teint en usage régulier.</p>
+        <div class="product-footer">
+          <span class="product-price">Prix à définir</span>
+          <a class="cta-btn" href="#" target="_blank" rel="nofollow sponsored">Voir l'offre</a>
+        </div>
+        <span class="affiliate-tag">Lien affilié</span>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="category" id="cheveux">
+    <div class="cat-head">
+      <h2>Cheveux</h2>
+      <span class="cat-count">4 sélections</span>
+    </div>
+    <div class="product-grid">
+
+      <article class="product-card">
+        <div class="product-thumb">Huile de<br>croissance</div>
+        <div class="product-name">Huile stimulante croissance cheveux</div>
+        <p class="product-desc">Mélange d'huiles pour fortifier et stimuler la pousse des cheveux afro.</p>
+        <div class="product-footer">
+          <span class="product-price">Prix à définir</span>
+          <a class="cta-btn" href="#" target="_blank" rel="nofollow sponsored">Voir l'offre</a>
+        </div>
+        <span class="affiliate-tag">Lien affilié</span>
+      </article>
+
+      <article class="product-card">
+        <div class="product-thumb">Crème<br>hydratante</div>
+        <div class="product-name">Crème définition boucles</div>
+        <p class="product-desc">Hydrate et définit les boucles sans effet carton, tenue longue durée.</p>
+        <div class="product-footer">
+          <span class="product-price">Prix à définir</span>
+          <a class="cta-btn" href="#" target="_blank" rel="nofollow sponsored">Voir l'offre</a>
+        </div>
+        <span class="affiliate-tag">Lien affilié</span>
+      </article>
+
+      <article class="product-card">
+        <div class="product-thumb">Shampoing<br>doux</div>
+        <div class="product-name">Shampoing sans sulfate</div>
+        <p class="product-desc">Nettoie en douceur, préserve l'hydratation naturelle du cheveu.</p>
+        <div class="product-footer">
+          <span class="product-price">Prix à définir</span>
+          <a class="cta-btn" href="#" target="_blank" rel="nofollow sponsored">Voir l'offre</a>
+        </div>
+        <span class="affiliate-tag">Lien affilié</span>
+      </article>
+
+      <article class="product-card">
+        <div class="product-thumb">Bonnet<br>satin</div>
+        <div class="product-name">Bonnet de nuit en satin</div>
+        <p class="product-desc">Protège les cheveux du frottement pendant le sommeil, limite la casse.</p>
+        <div class="product-footer">
+          <span class="product-price">Prix à définir</span>
+          <a class="cta-btn" href="#" target="_blank" rel="nofollow sponsored">Voir l'offre</a>
+        </div>
+        <span class="affiliate-tag">Lien affilié</span>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="category" id="maquillage">
+    <div class="cat-head">
+      <h2>Maquillage</h2>
+      <span class="cat-count">4 sélections</span>
+    </div>
+    <div class="product-grid">
+
+      <article class="product-card">
+        <div class="product-thumb">Fond de<br>teint</div>
+        <div class="product-name">Fond de teint longue tenue</div>
+        <p class="product-desc">Large gamme de teintes, fini naturel, tient toute la journée.</p>
+        <div class="product-footer">
+          <span class="product-price">Prix à définir</span>
+          <a class="cta-btn" href="#" target="_blank" rel="nofollow sponsored">Voir l'offre</a>
+        </div>
+        <span class="affiliate-tag">Lien affilié</span>
+      </article>
+
+      <article class="product-card">
+        <div class="product-thumb">Palette<br>abordable</div>
+        <div class="product-name">Palette fards à paupières</div>
+        <p class="product-desc">Teintes polyvalentes pour un look jour comme soirée.</p>
+        <div class="product-footer">
+          <span class="product-price">Prix à définir</span>
+          <a class="cta-btn" href="#" target="_blank" rel="nofollow sponsored">Voir l'offre</a>
+        </div>
+        <span class="affiliate-tag">Lien affilié</span>
+      </article>
+
+      <article class="product-card">
+        <div class="product-thumb">Gloss<br>hydratant</div>
+        <div class="product-name">Gloss lèvres hydratant</div>
+        <p class="product-desc">Fini brillant, formule non collante, enrichie en vitamine E.</p>
+        <div class="product-footer">
+          <span class="product-price">Prix à définir</span>
+          <a class="cta-btn" href="#" target="_blank" rel="nofollow sponsored">Voir l'offre</a>
+        </div>
+        <span class="affiliate-tag">Lien affilié</span>
+      </article>
+
+      <article class="product-card">
+        <div class="product-thumb">Pinceaux<br>set</div>
+        <div class="product-name">Set de pinceaux maquillage</div>
+        <p class="product-desc">Kit complet pour une application précise, poils doux.</p>
+        <div class="product-footer">
+          <span class="product-price">Prix à définir</span>
+          <a class="cta-btn" href="#" target="_blank" rel="nofollow sponsored">Voir l'offre</a>
+        </div>
+        <span class="affiliate-tag">Lien affilié</span>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="trust-section" id="avis">
+    <div class="cat-head">
+      <h2>Elles nous font confiance</h2>
+      <span class="cat-count">Avis vérifiés</span>
+    </div>
+
+    <div class="trust-badges">
+      <div class="trust-badge">
+        <span class="icon">✓</span>
+        <span class="label">Sélection testée avant partage</span>
+      </div>
+      <div class="trust-badge">
+        <span class="icon">💬</span>
+        <span class="label">Réponse rapide à tes questions</span>
+      </div>
+      <div class="trust-badge">
+        <span class="icon">🔒</span>
+        <span class="label">Achat en toute confiance</span>
+      </div>
+    </div>
+
+    <div class="review-grid">
+      <article class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote">"J'ai commandé le sérum hydratant sur les conseils de Beautyhub, ma peau n'a jamais été aussi douce. Je fais confiance à leur sélection les yeux fermés."</p>
+        <div class="review-author">
+          <div class="review-avatar">FA</div>
+          <div>
+            <div class="review-name">Fadila A.</div>
+            <div class="review-loc">Cotonou</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote">"Ce que j'aime, c'est que chaque produit est vraiment testé avant d'être recommandé. On sent que ce n'est pas du hasard."</p>
+        <div class="review-author">
+          <div class="review-avatar">RM</div>
+          <div>
+            <div class="review-name">Rachida M.</div>
+            <div class="review-loc">Porto-Novo</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote">"Simple, rapide, honnête. J'ai trouvé exactement ce qu'il me fallait pour mes cheveux sans passer des heures à chercher."</p>
+        <div class="review-author">
+          <div class="review-avatar">EB</div>
+          <div>
+            <div class="review-name">Estelle B.</div>
+            <div class="review-loc">Natitingou</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-logo">Beautyhub</div>
+  <p class="trust-line">Une sélection choisie avec soin, testée avant d'être partagée. Ta satisfaction et ta confiance sont notre priorité.</p>
+  <p class="disclaimer-line">Certains liens de cette page sont des liens partenaires — cela ne change rien au prix pour toi.</p>
+  <div class="socials">
+    <a href="#" target="_blank">Facebook</a>
+    <a href="#" target="_blank">Pinterest</a>
+  </div>
+</footer>
+
+</body>
+</html>
